@@ -1,0 +1,21 @@
+<Project>
+  <!-- Settings shared by every project in MeepQ. -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <Version>0.1.0</Version>
+    <Authors>cwenham</Authors>
+    <RepositoryUrl>https://github.com/cwenham/MeepQ</RepositoryUrl>
+
+    <!--
+      Where Meep2's source is, for its SDK and, in tests, its loader and runtime. A clone beside this one unless set,
+      as in: dotnet build -p:Meep2Root=../Meep2.worktrees/some-branch/  (or the Meep2Root environment variable).
+    -->
+    <Meep2Root Condition="'$(Meep2Root)' == ''">$(MSBuildThisFileDirectory)../Meep2/</Meep2Root>
+    <Meep2Root>$([MSBuild]::EnsureTrailingSlash('$(Meep2Root)'))</Meep2Root>
+  </PropertyGroup>
+</Project>

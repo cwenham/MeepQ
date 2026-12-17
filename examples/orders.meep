@@ -1,0 +1,17 @@
+// Consume, transform, publish, then acknowledge.
+//
+// Takes each order from the "orders" queue, publishes each of its items to the "shipping" queue, and acknowledges the
+// order only once the broker has confirmed every item. If the pipeline stops part way, the order goes back on the
+// queue; if the broker won't take an item, the order is rejected (to the dead-letter queue, if "orders" has one).
+//
+// The password for the "meep" user is in Meep's vault as "rabbit": meep secrets set rabbit --allow pipeline:orders
+
+#plugin "../src/MeepQ.RabbitMQ/bin/Debug/net11.0/MeepQ.RabbitMQ.dll"
+
+Listen "amqp://127.0.0.1" queue="orders" user="meep" secret="rabbit" declare=true as Orders
+    Extract "$.items[*]"
+        Send "amqp://127.0.0.1" queue="shipping" user="meep" secret="rabbit"
+            Confirm within=5s
+                Batch by fam.Orders
+                    Ack
+                        WriteLine "Order {fam.Orders.MessageId}: {msg.Count} items sent to shipping, and acknowledged"

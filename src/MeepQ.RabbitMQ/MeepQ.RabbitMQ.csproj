@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Meep plugin for RabbitMQ: Listen.RabbitMQ and Send.RabbitMQ. Its plugin name is RabbitMQ. -->
+  <PropertyGroup>
+    <!-- Meep2.Modules's own dependencies are Meep's, loaded by Meep, so they aren't copied beside the plugin. -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <RootNamespace>MeepQ.RabbitMQ</RootNamespace>
+    <PackageId>MeepQ.RabbitMQ</PackageId>
+    <Description>RabbitMQ for Meep pipelines: Listen.RabbitMQ consumes from a queue, Send.RabbitMQ publishes, and Meep's Ack and Confirm settle them.</Description>
+    <DebugType>embedded</DebugType>
+    <!-- So a plain build is a folder #plugin can load, with RabbitMQ.Client beside it, not only a publish. -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="RabbitMQ.Client" />
+    <ProjectReference Include="../MeepQ.Core/MeepQ.Core.csproj" />
+    <InternalsVisibleTo Include="MeepQ.RabbitMQ.Tests" />
+    <ProjectReference Include="$(Meep2Root)src/Meep2.SDK/Meep2.SDK.csproj" Private="false" PrivateAssets="all" />
+    <ProjectReference Include="$(Meep2Root)src/Meep2.Modules/Meep2.Modules.csproj" Private="false" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

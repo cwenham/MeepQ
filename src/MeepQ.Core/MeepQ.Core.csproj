@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What MeepQ's plugins for each broker share: delivery leases and turning messages into payloads. Not a plugin itself. -->
+  <PropertyGroup>
+    <!-- Meep2.Modules's own dependencies are Meep's, loaded by Meep, so they aren't copied beside the plugin. -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+    <RootNamespace>MeepQ</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Meep provides these when it loads a plugin, so they aren't copied beside it. -->
+    <ProjectReference Include="$(Meep2Root)src/Meep2.SDK/Meep2.SDK.csproj" Private="false" PrivateAssets="all" />
+    <ProjectReference Include="$(Meep2Root)src/Meep2.Modules/Meep2.Modules.csproj" Private="false" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

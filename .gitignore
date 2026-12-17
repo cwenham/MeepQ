@@ -1,0 +1,7 @@
+bin/
+obj/
+publish/
+TestResults/
+*.user
+.DS_Store
+.vs/

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MeepQ.Core/MeepQ.Core.csproj" />
+    <Project Path="src/MeepQ.RabbitMQ/MeepQ.RabbitMQ.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MeepQ.RabbitMQ.Tests/MeepQ.RabbitMQ.Tests.csproj" />
+  </Folder>
+</Solution>
